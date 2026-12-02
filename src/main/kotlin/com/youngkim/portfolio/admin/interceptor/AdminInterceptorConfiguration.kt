@@ -7,8 +7,11 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
 
 @Configuration
 class AdminInterceptorConfiguration(
-    val adminTnterceptor: AdminInterceptor
+    val adminInterceptor: AdminInterceptor
 ): WebMvcConfigurer {
     override fun addInterceptors(registry: InterceptorRegistry) {
+        registry.addInterceptor(adminInterceptor)
+                .addPathPatterns("/admin/**")
+                .excludePathPatterns("/assets/**","/css/**", "/js/**", "h2**")
     }
 }

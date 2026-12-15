@@ -44,4 +44,6 @@ class AdminProjectSkillService(
         val skills = skillRepository.findAll()
         return skills.map { "${it.id} (${it.name})" }.toList()
     }
+
+
 }
